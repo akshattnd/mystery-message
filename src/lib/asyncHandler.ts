@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-type Handler = (...args: any[]) => Promise<Response>
+type Handler = (...args: any[]) => Promise<Response | void>
 export const asyncHandler = (fn: Handler) => (async function (...args: any[]) {
     try {
         return await fn(...args)

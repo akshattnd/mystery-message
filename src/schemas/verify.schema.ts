@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { usernameSchema } from "./signUp.schema";
 export const verifySchema = z.object({
+    username: usernameSchema,
     code: z.string().length(6, "Verification code must be 6 digits")
 })
