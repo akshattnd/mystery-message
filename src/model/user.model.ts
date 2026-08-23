@@ -35,7 +35,7 @@ const userSchema = new Schema({
         type: Date,
         required: true,
     },
-    isAcceptingMessage: {
+    isAcceptingMessages: {
         type: Boolean,
         default: true
     },
