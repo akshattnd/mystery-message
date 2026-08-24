@@ -6,6 +6,6 @@ export const usernameSchema = z.string()
 export const signUpSchema = z.object({
     username: usernameSchema,
     email: z.email({ message: "Invalid email address" }),
-    password: z.string().min(6, { message: "password must be at least 6  characters" })
+    password: z.string().min(8, { message: "password must be at least 8  characters" })
 })
 export type SignUp = z.infer<typeof signUpSchema>
