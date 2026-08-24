@@ -4,3 +4,4 @@ export const signInSchema = z.object({
     password:z.string()
 
 })
+export type SignIn = z.infer<typeof signInSchema>
