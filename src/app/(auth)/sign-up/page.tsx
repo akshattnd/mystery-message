@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
 import { toast } from '@/components/ui/toast'
+import { useDebounce } from 'use-debounce';
 import {
     Field,
     FieldDescription,
@@ -22,7 +23,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
-import { useSignUp } from "@/hooks/auth"
+import { useCheckUsernameIsUnqiue, useSignUp } from "@/hooks/auth"
 import { Loader2 } from "lucide-react"
 import { isAxiosError } from "axios"
 
@@ -37,6 +38,10 @@ const SignUp = () => {
             password: ""
         }
     })
+    const username = form.watch('username');
+    const [debounceUsername] = useDebounce(username, 500)
+    const { data: usernameCheck } = useCheckUsernameIsUnqiue(debounceUsername)
+
     const onSubmit = async (formData: SignUp) => {
 
         mutate(formData, {
@@ -84,6 +89,7 @@ const SignUp = () => {
                                         {fieldState.invalid && (
                                             <FieldError errors={[fieldState.error]} />
                                         )}
+                                        {usernameCheck && <p className={usernameCheck.success ? "text-green-500" : "text-red-500"}>{usernameCheck.message}</p>}
                                     </Field>
                                 )}
                             />

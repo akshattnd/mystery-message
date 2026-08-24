@@ -1,7 +1,7 @@
 import { SignUp } from "@/schemas/signUp.schema";
 import { ApiResponse } from "@/types/ApiResponse";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import axios, { AxiosError } from "axios";
+import axios, { AxiosError, isAxiosError } from "axios";
 
 export function useCheckUsernameIsUnqiue(username: string) {
     return useQuery({
@@ -10,6 +10,7 @@ export function useCheckUsernameIsUnqiue(username: string) {
             const res = await axios.get<ApiResponse>(`/api/check-username-unique?username=${username}`)
             return res.data;
         },
+        gcTime: 0,
         enabled: !!username
     })
 }
