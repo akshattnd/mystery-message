@@ -42,7 +42,7 @@ const SignUp = () => {
     const [debounceUsername] = useDebounce(username, 500)
     const { data: usernameCheck } = useCheckUsernameIsUnqiue(debounceUsername)
 
-    const onSubmit = async (formData: SignUp) => {
+    const onSubmit = (formData: SignUp) => {
 
         mutate(formData, {
             onSuccess: (data) => {
