@@ -5,12 +5,12 @@ import { toast } from "@/components/ui/toast";
 import { useMessageDelete, useMessages } from "@/hooks/message";
 import { Message } from "@/model/user.model";
 import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+
 
 const page = () => {
     const { data: session } = useSession()
     const user = session?.user
-    const { data, refetch } = useMessages()
+    const { data } = useMessages()
     const messages = data?.data.messages || [] as Message[]
     const { mutateAsync } = useMessageDelete()
 
