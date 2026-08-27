@@ -34,7 +34,7 @@ const MessageCard = ({ message, onMessageDelete }: Props) => {
                     <AlertDialog>
                         <AlertDialogTrigger render={
                             <Button variant='destructive'>
-                                <X className="w-5 h-5" />
+                                {/* <X className="w-5 h-5" /> */}
                             </Button>
                         }>
                         </AlertDialogTrigger>
