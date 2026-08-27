@@ -1,6 +1,7 @@
 import { AcceptMessages } from "@/schemas/acceptMessage.schema";
+import { SendMessage } from "@/schemas/message.schema";
 import { ApiResponse } from "@/types/ApiResponse";
-import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {  useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 export function useMessages() {
     return useQuery({
@@ -8,6 +9,23 @@ export function useMessages() {
         queryFn: async () => {
             const res = await axios.get<ApiResponse>('/api/get-messages');
             return res.data
+        }
+    })
+
+}
+export function useSendMessage() {
+    const queryClient = useQueryClient()
+    return useMutation({
+        mutationKey: ['message'],
+        mutationFn: async (data: SendMessage) => {
+            const res = await axios.post('/api/send-message', data)
+            return res.data;
+        },
+        onMutate: () => {
+            queryClient.invalidateQueries({
+                queryKey: ["messages"]
+            })
+
         }
     })
 }
@@ -38,18 +56,20 @@ export function useAcceptMessage() {
     })
 }
 export function useMessageDelete() {
-    const queryClient = useQueryClient()
+       const queryClient = useQueryClient();
+
     return useMutation({
         mutationKey: ['messages'],
         mutationFn: async (messageId: string) => {
+
             const res = await axios.delete<ApiResponse>(`/api/delete-message/${messageId}`);
             return res.data;
+        }, onSuccess() {
+                queryClient.invalidateQueries({
+                queryKey: ["messages"],
+            });
         },
-        onSettled: () => {
-            queryClient.invalidateQueries({
-                queryKey: ["messages"]
-            })
-
-        }
+        
+        
     })
 }

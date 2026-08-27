@@ -5,15 +5,16 @@ import { authOptions } from "../../auth/[...nextauth]/options";
 import { ApiResponse } from "@/lib/ApiResponse";
 import { UserModel } from "@/model/user.model";
 
-export const DELETE = asyncHandler(async (req: Request, { params }: { params: { messageId: string } }) => {
-    const messageId = params.messageId
+export const DELETE = asyncHandler(async (req: Request, { params }: { params: Promise<{ messageId: string }> }) => {
+    const { messageId } = await params
     await dbConnect()
     const session = await getServerSession(authOptions)
     if (!session || !session.user) {
         return Response.json(ApiResponse(401, 'Unauthorized'), { status: 401 })
     }
+    console.log(messageId)
     const res = await UserModel.updateOne({
-        id: session.user._id
+        _id: session.user._id
     }, {
         $pull: { messages: { _id: messageId } }
     })

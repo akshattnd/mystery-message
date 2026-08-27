@@ -1,4 +1,4 @@
-import React from 'react'
+"use client"
 import {
     Card,
     CardContent,
@@ -25,6 +25,7 @@ interface Props {
     onMessageDelete: (messageId: string) => void
 }
 const MessageCard = ({ message, onMessageDelete }: Props) => {
+    
     return (
         <Card className="card-bordered">
             <CardHeader>
