@@ -12,6 +12,7 @@ import {
     FieldLabel,
     FieldSet,
 } from "@/components/ui/field"
+import Link from "next/link"
 import { Input } from "@/components/ui/input"
 import { type SignUp, signUpSchema } from '@/schemas/signUp.schema'
 import { Button } from '@/components/ui/button'
@@ -143,6 +144,14 @@ const SignUp = () => {
                                 </Button></>)}
 
                     </Field>
+                    <div >
+                        <p>
+                            already a member {' '}
+                            <Link href="/sign-in" className="text-blue-600 hover:text-blue-800">
+                                Sign in
+                            </Link>
+                        </p>
+                    </div>
                 </CardFooter>
             </Card>
         </div>

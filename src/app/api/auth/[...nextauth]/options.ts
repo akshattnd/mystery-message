@@ -15,14 +15,16 @@ export const authOptions: NextAuthOptions = {
             async authorize(credentials: any): Promise<any> {
                 await dbConnect()
                 try {
+                    // console.log(credentials)
                     const user = await UserModel.findOne({
                         $or: [
-                            { email: credentials.indentifier },
-                            { username: credentials.indentifier },
+                            { email: credentials.identifier },
+                            { username: credentials.identifier },
                         ]
                     })
+
                     if (!user) {
-                        throw new Error('No usr found with this email or username');
+                        throw new Error('No user found with this email or username');
                     }
                     if (!user.isVerified) {
                         throw new Error('Please verify you account before logging in');
